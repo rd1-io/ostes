@@ -4,6 +4,7 @@ role: "Врач ультразвуковой диагностики"
 category: "Первая"
 experience: "20"
 tags: ["УЗИ диагностика"]
+image: "/images/doctors/ilyashevich.jpg"
 order: 6
 manipulations:
   - "УЗИ нервов"
