@@ -1,9 +1,9 @@
 ---
-name: "Жук Виктория Александровна"
-role: "Невролог"
-category: "Вторая"
-experience: "—"
-tags: ["неврология"]
+name: "Ильяшевич Лариса Георгиевна"
+role: "Врач ультразвуковой диагностики"
+category: "Первая"
+experience: "20"
+tags: ["УЗИ диагностика"]
 order: 6
 manipulations: []
 training: []
