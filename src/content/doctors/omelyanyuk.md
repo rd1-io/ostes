@@ -6,6 +6,7 @@ experience: "8 лет"
 tags: ["кардиология", "экг", "артериальная гипертензия"]
 image: "/images/doctors/omel.jpg"
 order: 5
+alvarisId: "523"
 manipulations:
   - "Консультация кардиолога"
   - "Консультация кардиолога с ЭКГ в рамках приёма"

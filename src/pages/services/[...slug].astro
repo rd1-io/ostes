@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
-<Base title={`${entry.data.title} — ОстеоКлиник`} description={entry.data.subtitle}>
+<Base title={`${entry.data.title} — ОстеоКлиник`} description={entry.data.subtitle} medAppWidget={!!entry.data.alvarisDirectionId}>
   <section class="page-hero">
     <div class="container">
       <Breadcrumbs items={[
@@ -49,11 +49,17 @@ const { Content } = await render(entry);
           <div class="side-widget">
             <h3>Запись на приём</h3>
             <p style="margin: 0 0 8px; color: var(--color-muted);">Позвоните или оставьте заявку онлайн — мы подберём удобное время.</p>
-            <a href="/booking" class="btn-primary" style="display: inline-block;">Записаться</a>
+            {entry.data.alvarisDirectionId ? (
+              <button type="button" class="btn-primary" data-med-app="direction" data-direction-id={entry.data.alvarisDirectionId} style="display: inline-block;">
+                Записаться
+              </button>
+            ) : (
+              <a href="/booking" class="btn-primary" style="display: inline-block;">Записаться</a>
+            )}
           </div>
         </div>
       </div>
-      <BookingCta text={`Нужна консультация по направлению «${entry.data.title}»?`} />
+      <BookingCta text={`Нужна консультация по направлению «${entry.data.title}»?`} alvarisDirectionId={entry.data.alvarisDirectionId} />
     </div>
   </section>
 </Base>

@@ -6,6 +6,7 @@ experience: "11 лет"
 tags: ["неврология", "головные боли", "инсульт", "боль в спине"]
 image: "/images/doctors/severin.jpg"
 order: 3
+alvarisId: "522"
 manipulations:
   - "Консультация невролога"
   - "Головная боль, боль в области лица"

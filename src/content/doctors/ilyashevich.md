@@ -6,6 +6,7 @@ experience: "20"
 tags: ["УЗИ диагностика"]
 image: "/images/doctors/ilyashevich.jpg"
 order: 6
+alvarisId: "527"
 manipulations:
   - "УЗИ нервов"
   - "УЗИ сосудов конечностей"

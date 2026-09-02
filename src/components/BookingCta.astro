@@ -1,12 +1,24 @@
 ---
 interface Props {
   text?: string;
+  alvarisDoctorId?: string;
+  alvarisDirectionId?: string;
 }
-const { text = 'Нужна консультация специалиста?' } = Astro.props;
+const { text = 'Нужна консультация специалиста?', alvarisDoctorId, alvarisDirectionId } = Astro.props;
 ---
 <div class="page-cta">
   <div class="page-cta-box">
     <strong>{text}</strong>
-    <a href="/booking" class="btn-primary">Записаться на приём</a>
+    {alvarisDoctorId ? (
+      <button type="button" class="btn-primary" data-med-app="doctor" data-doctor-id={alvarisDoctorId}>
+        Записаться на приём
+      </button>
+    ) : alvarisDirectionId ? (
+      <button type="button" class="btn-primary" data-med-app="direction" data-direction-id={alvarisDirectionId}>
+        Записаться на приём
+      </button>
+    ) : (
+      <a href="/booking" class="btn-primary">Записаться на приём</a>
+    )}
   </div>
 </div>

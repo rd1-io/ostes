@@ -6,6 +6,7 @@ experience: "28 лет"
 tags: ["узи", "эхокардиография", "сосуды", "суставы"]
 image: "/images/doctors/astakhova.jpg"
 order: 4
+alvarisId: "524"
 manipulations:
   - "УЗИ органов брюшной полости"
   - "УЗИ почек и мочевого пузыря"

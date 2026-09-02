@@ -7,12 +7,14 @@ interface Props {
   title: string;
   description?: string;
   preloadImage?: string;
+  medAppWidget?: boolean;
 }
 
 const {
   title,
   description = 'ОстеоКлиник — современная клиника в Бресте. Неврология, УЗИ диагностика, хирургия, кардиология, флебология.',
   preloadImage,
+  medAppWidget = false,
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
@@ -38,5 +40,11 @@ const currentPath = Astro.url.pathname;
     <Footer />
     <MobileBar />
     <script is:inline src="/js/main.js"></script>
+    {medAppWidget && (
+      <>
+        <script is:inline src="https://online.osteo-klinik.by:4444/med-app.widget.js"></script>
+        <script is:inline src="/js/med-app-widget.js"></script>
+      </>
+    )}
   </body>
 </html>

@@ -11,6 +11,7 @@ const services = defineCollection({
     order: z.number(),
     symptoms: z.array(z.string()),
     methods: z.array(z.string()),
+    alvarisDirectionId: z.string().optional(),
   }),
 });
 
@@ -29,6 +30,7 @@ const doctors = defineCollection({
       title: z.string(),
     })).default([]),
     order: z.number(),
+    alvarisId: z.string().optional(),
   }),
 });
 

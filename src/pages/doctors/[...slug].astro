@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { name, role, category, experience, image, tags, manipulations, training } = entry.data;
+const { name, role, category, experience, image, tags, manipulations, training, alvarisId } = entry.data;
 const hasExperience = experience && experience !== '—';
 
 const trainingByYear = training.reduce((acc, item) => {
@@ -30,7 +30,7 @@ const trainingYears = Object.keys(trainingByYear).sort((a, b) => {
   return nb - na;
 });
 ---
-<Base title={`${name} — ОстеоКлиник`} description={`${role}. ${hasExperience ? `Стаж: ${experience}. ` : ''}Запись на приём в ОстеоКлиник, Брест.`}>
+<Base title={`${name} — ОстеоКлиник`} description={`${role}. ${hasExperience ? `Стаж: ${experience}. ` : ''}Запись на приём в ОстеоКлиник, Брест.`} medAppWidget={!!alvarisId}>
   <section class="page-hero">
     <div class="container">
       <Breadcrumbs items={[
@@ -62,7 +62,13 @@ const trainingYears = Object.keys(trainingByYear).sort((a, b) => {
             </div>
           )}
           <div class="doctor-profile-actions">
-            <a href="/booking" class="btn-primary">Записаться на приём</a>
+            {alvarisId ? (
+              <button type="button" class="btn-primary" data-med-app="doctor" data-doctor-id={alvarisId}>
+                Записаться на приём
+              </button>
+            ) : (
+              <a href="/booking" class="btn-primary">Записаться на приём</a>
+            )}
           </div>
         </div>
       </div>
@@ -102,7 +108,7 @@ const trainingYears = Object.keys(trainingByYear).sort((a, b) => {
         )}
       </div>
 
-      <BookingCta text={`Записаться на приём — ${name}`} />
+      <BookingCta text={`Записаться на приём — ${name}`} alvarisDoctorId={alvarisId} />
     </div>
   </section>
 </Base>
