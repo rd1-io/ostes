@@ -76,7 +76,7 @@ methods:
 
 **Где:** папка [`src/content/doctors/`](src/content/doctors/)
 
-Файлы: `ilyashevich.md`
+Файлы: сейчас врачей на сайте нет. Страница «Врачи» и пункт меню убраны (src/pages/doctors.astro, Header.astro).
 
 **Структура файла:**
 
