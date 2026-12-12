@@ -76,7 +76,7 @@ methods:
 
 **Где:** папка [`src/content/doctors/`](src/content/doctors/)
 
-Файлы: `koren-aleksandr.md`, `koren-elena.md`, `ilyashevich.md`
+Файлы: `ilyashevich.md`
 
 **Структура файла:**
 
